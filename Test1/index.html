@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transformador de Gramáticas Formales</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f5f7fa; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        .panel { background: white; border-radius: 10px; padding: 25px; margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        label { display: block; font-weight: bold; margin: 15px 0 8px; color: #2c3e50; }
+        textarea, select, button { width: 100%; padding: 12px; border-radius: 8px; border: 2px solid #ddd; font-size: 16px; }
+        textarea { min-height: 200px; font-family: monospace; resize: vertical; }
+        button { background: #3498db; color: white; border: none; cursor: pointer; font-weight: bold; margin-top: 20px; transition: background 0.3s; }
+        button:hover { background: #2980b9; }
+        .output-container { background: #f8f9fa; border-left: 5px solid #2ecc71; }
+        .logs-container { background: #fffde7; border-left: 5px solid #f39c12; margin-top: 20px; }
+        .collapsible-header { background: #f1c40f; color: #333; padding: 12px; border-radius: 5px; cursor: pointer; font-weight: bold; display: flex; justify-content: space-between; }
+        .collapsible-content { padding: 15px; max-height: 300px; overflow-y: auto; font-family: monospace; white-space: pre-wrap; }
+        .grammar-output { font-family: monospace; white-space: pre-wrap; padding: 15px; background: #ecf0f1; border-radius: 5px; line-height: 1.5; }
+        .algorithm-info { background: #e8f4fc; padding: 15px; border-radius: 8px; margin: 15px 0; font-size: 0.95em; }
+        .flex-row { display: flex; gap: 20px; }
+        .flex-row > * { flex: 1; }
+        @media (max-width: 768px) { .flex-row { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Transformador de Gramáticas Formales</h1>
+        
+        <div class="panel">
+            <label for="grammarInput">✏️ Ingresa tu gramática (una producción por línea, formato: S -> aS | bB | λ):</label>
+            <textarea id="grammarInput" placeholder="Ejemplo:
+S -> aS | bB | λ
+A -> aA | a
+B -> bB | λ
+C -> cC | c"></textarea>
+            
+            <div class="algorithm-info">
+                <strong>📘 Notas de formato:</strong><br>
+                • Usa "->" o "→" para separar cabeza y cuerpo.<br>
+                • Alternativas separadas por "|".<br>
+                • No terminales: letras mayúsculas (A-Z).<br>
+                • Terminales: letras minúsculas (a-z), dígitos, símbolos.<br>
+                • Vacío: λ, eps, epsilon o ε.<br>
+                • Primera regla define el símbolo inicial.
+            </div>
+            
+            <div class="flex-row">
+                <div>
+                    <label for="algorithmSelect">⚙️ Selecciona algoritmo:</label>
+                    <select id="algorithmSelect">
+                        <option value="removeUseless">1. Eliminar variables inútiles</option>
+                        <option value="removeLambda">2. Eliminar producciones λ (epsilon)</option>
+                        <option value="removeUnit">3. Eliminar producciones unitarias</option>
+                        <option value="toCNF">4. Convertir a Forma Normal de Chomsky (CNF)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="logging">📊 Nivel de logs:</label>
+                    <select id="logging">
+                        <option value="none">Sin logs</option>
+                        <option value="normal" selected>Logs normales</option>
+                        <option value="verbose">Logs detallados</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button id="transformBtn">🔄 Transformar Gramática</button>
+        </div>
+        
+        <div class="panel output-container">
+            <h2>📄 Gramática Resultante</h2>
+            <div id="output" class="grammar-output">La gramática transformada aparecerá aquí...</div>
+        </div>
+        
+        <div class="panel logs-container">
+            <div class="collapsible-header" id="logsHeader">
+                <span>📋 Logs del Proceso</span>
+                <span id="logsToggle">▼</span>
+            </div>
+            <div id="logsContent" class="collapsible-content" style="display:none;">
+                Los logs detallados del algoritmo aparecerán aquí...
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
